@@ -97,8 +97,9 @@ export function retrieveWithGrep({ benchCase, corpus, limits }) {
 
     for (const file of files) {
       const absolute = path.join(corpus.docs_dir, file.name);
-      const content = fs.readFileSync(absolute, "utf8").split("\n").slice(0, 12).join("\n");
-      blocks.push({ text: content, citation: file.name });
+      const previewEnd = 12;
+      const content = fs.readFileSync(absolute, "utf8").split("\n").slice(0, previewEnd).join("\n");
+      blocks.push({ text: content, citation: `${file.name}:1-${previewEnd}` });
     }
   }
 
